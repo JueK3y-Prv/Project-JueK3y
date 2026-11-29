@@ -141,7 +141,7 @@
 
       <section id="summary">
         <h2>Summary</h2>
-<p>This policy applies to the TravelFlow Android app. It works <strong>without an account</strong>. Your travel plans stay on your device, where they are encrypted by default. I have no access to them.</p>
+<p>This policy applies to the TravelFlow Android app. It works <strong>without an account</strong>. Your travel plans stay on your device, where they are encrypted by default. I have no access to them. If you share a trip, it travels end-to-end encrypted through my mailbox service to the people you approve; I cannot read it (<a href="#sharing-a-trip">4.18</a>).</p>
 <p>Some features load content from the internet: map, place search, place photos, exchange rates, flight data and travel alerts. The services named below receive your IP address and only what the feature needs, for example a search term or a flight number.</p>
 <p>There is <strong>no advertising, no tracking and no analytics</strong>.</p>
       </section>
@@ -161,7 +161,7 @@ Email: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
       <section id="what-data-for-what-purpose-on-what-legal-basis">
         <h2>What data, for what purpose, on what legal basis</h2>
 <p>You are not obliged to provide any data. Without an internet connection, the map, place search, photos, current rates, flight data and travel alerts are unavailable. Trip planning itself works offline.</p>
-<p>Whatever is stored on your device stays there until you delete it or uninstall the app. “Delete all data” in the settings and uninstalling both remove all app data. Files you saved or shared to other apps yourself (backup, calendar file, budget image) stay there until you remove them; TravelFlow deletes its copy for sharing the next time it starts. “Delete all data” also removes trip calendars you created; after uninstalling, they stay until you remove them.</p>
+<p>Whatever is stored on your device stays there until you delete it or uninstall the app. “Delete all data” in the settings and uninstalling both remove all app data. Files you saved or shared to other apps yourself (backup, calendar file, budget image) stay there until you remove them; TravelFlow deletes its copy for sharing the next time it starts. “Delete all data” also removes trip calendars you created; after uninstalling, they stay until you remove them. If you turned on automatic backup, the encrypted copy at Google stays after uninstalling (<a href="#automatic-backup">4.19</a>).</p>
 <p>What is generally transmitted when content is loaded from the internet (IP address, time, app environment) is described in section <a href="#recipients-and-third-party-services">7</a>.</p>
 <h3 id="trip-planning">4.1 Trip planning</h3>
 <dl class="fakten">
@@ -288,6 +288,24 @@ Email: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 </dl>
 <h3 id="age-limit">4.17 Age limit</h3>
 <p>TravelFlow is intended for people aged 16 and over and is not directed at children.</p>
+<h3 id="sharing-a-trip">4.18 Sharing a trip</h3>
+<dl class="fakten">
+<dt>Data</dt><dd>the shared trip without notes and attachments; booking numbers, seats and costs only if the organizer allows it; plus the name you enter when sharing and your role. The server only holds encrypted versions, random IDs, check values of the access credentials, roles, sizes and times. When you fetch, the server sees your IP address.</dd>
+<dt>Purpose</dt><dd>plan a trip with people you invite and approve.</dd>
+<dt>Legal basis</dt><dd>Art. 6(1)(b) GDPR; you start sharing, invite, join and update yourself.</dd>
+<dt>Recipients</dt><dd>the people the organizer approves; my mailbox service on Cloudflare (<a href="#netlify-and-cloudflare">7.9</a>, <a href="#juek3y-servers">8</a>). Only the participants' devices know the keys, not me and not Cloudflare.</dd>
+<dt>Retention</dt><dd>a version is deleted once everyone else has fetched it, after 30 days at the latest. A mailbox not used for 180 days is deleted; one that nobody has joined after 7 days is deleted then (at the earliest when the invite has expired). So that a removed access is recognised as “removed”, its check value is kept for 180 days. “Leave shared trip”, “Stop sharing” and “Delete all data” delete your slot or the whole mailbox immediately.</dd>
+<dt>What the server still sees</dt><dd>which IP addresses use the same mailbox, when and how much. This shows who shares a trip with whom, but not where to.</dd>
+</dl>
+<h3 id="automatic-backup">4.19 Automatic backup</h3>
+<dl class="fakten">
+<dt>Data</dt><dd>an encrypted backup (<code>.tflow</code>) of all trips, as in <a href="#backup-calendar-file-budget-image-and-sharing">4.4</a>. If it is larger than 24 MB, it leaves out attachments.</dd>
+<dt>Purpose</dt><dd>restore your trips on a new device without having to remember a backup.</dd>
+<dt>How it works</dt><dd>only if you turn it on (when you create your first trip or in the settings). The app shows you a backup code once and rewrites the file after saving, at most every 10 minutes. Your device’s Android backup takes only this file, nothing else from the app.</dd>
+<dt>Legal basis</dt><dd>Art. 6(1)(b) GDPR; you turn it on and off yourself.</dd>
+<dt>Recipients</dt><dd>Google, through the Android backup of your Google account, if it is turned on on your device (<a href="#google-play">7.11</a>). Google only receives the encrypted file; it opens only with your backup code, which neither I nor Google know.</dd>
+<dt>Retention</dt><dd>“Turn off” and “Delete all data” delete the file on the device; Android replaces the copy at Google with the next backup. After uninstalling, Google keeps the last backup under its own rules; it expires if you don’t use the device for 57 days. A backup that Android restores from your old phone stays until you restore it (it then continues with the same code) or delete it.</dd>
+</dl>
       </section>
 
       <section id="storage-of-and-access-to-information-on-the-device-section-25-tdddg">
@@ -374,7 +392,7 @@ Email: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 <h3 id="google-maps-and-apple-maps">7.10 Google Maps and Apple Maps</h3>
 <p>Only when you tap &quot;Start navigation&quot; or have a place looked up in the maps app does Google Maps or Apple Maps open with the destination. From then on, that provider's privacy policy applies.</p>
 <h3 id="google-play">7.11 Google Play</h3>
-<p>TravelFlow is distributed via Google Play. When it starts, the app asks Google Play whether an update is available. Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, is independently responsible for download, updates and this check. If you agreed in Android to share usage and diagnostics data with Google, Google provides me with aggregated statistics and crash reports that are not linked to you. Privacy policy: <a href="https://policies.google.com/privacy">policies.google.com</a></p>
+<p>TravelFlow is distributed via Google Play. When it starts, the app asks Google Play whether an update is available. Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, is independently responsible for download, updates, this check and the Android backup (<a href="#automatic-backup">4.19</a>). If you agreed in Android to share usage and diagnostics data with Google, Google provides me with aggregated statistics and crash reports that are not linked to you. Privacy policy: <a href="https://policies.google.com/privacy">policies.google.com</a></p>
 <h3 id="email-google-workspace">7.12 Email (Google Workspace)</h3>
 <p>If you send me an email, it is stored in my mailbox at Google Workspace. The provider is Google Ireland Limited (address in <a href="#google-play">7.11</a>) as processor under Art. 28 GDPR. Google may transfer data to Google LLC in the USA (<a href="#transfers-to-third-countries">7.13</a>).</p>
 <h3 id="transfers-to-third-countries">7.13 Transfers to third countries</h3>
@@ -390,10 +408,11 @@ Email: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 
       <section id="juek3y-servers">
         <h2>JueK3y servers</h2>
-<p>I do not run a server that receives your trip data. There are three small relay services at api.juek3y.com, run on Cloudflare (<a href="#netlify-and-cloudflare">7.9</a>). They make sure the providers behind them do not see your IP address:</p>
+<p>I do not run a server that can read your trip data. At api.juek3y.com, run on Cloudflare (<a href="#netlify-and-cloudflare">7.9</a>), there are three small relay services that make sure the providers behind them do not see your IP address, and a mailbox for shared trips:</p>
 <ul>
 <li><strong>Place search</strong> (<a href="#place-search">4.9</a>): receives the search term or tapped coordinates, language setting, search area or reference point and your IP address. Only the search is passed on to komoot (suggestions) or Nominatim.</li>
 <li><strong>Flight data</strong> (<a href="#flight-data">4.10</a>): receives flight number, date and your IP address. Only flight number and date are passed on to the flight data provider.</li>
+<li><strong>Mailbox for shared trips</strong> (<a href="#sharing-a-trip">4.18</a>): receives encrypted versions, invitations and join requests, random IDs, access credentials and your IP address. Only the encrypted content, check values of the credentials, roles and times are stored, never your IP address. Rejected requests are only counted per reason and day.</li>
 <li><strong>Media</strong> (<a href="#place-photos">4.11</a>, <a href="#travel-alerts">4.13</a>): receives the name or ID of the place or the image's file name, or the request for the U.S. travel advisories, and your IP address. Only the request is passed on to Wikimedia or the U.S. Department of State.</li>
 </ul>
 <p><strong>How long it stays:</strong></p>
@@ -413,7 +432,7 @@ Email: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 <dl class="fakten">
 <dt>Encryption</dt><dd>Your trip data is stored in a database in the app's private storage. In the default mode it is encrypted with AES-GCM (256-bit); the key is held in Android's protected key store (Keystore). You can switch to unencrypted storage in the settings.</dd>
 <dt>Unlocking</dt><dd>In the default mode, Android only releases the key once you confirm with your fingerprint, face or device screen lock.</dd>
-<dt>Backups</dt><dd>The app opts out of Android cloud backup and device-to-device transfer. You create backups yourself (<a href="#backup-calendar-file-budget-image-and-sharing">4.4</a>); they are encrypted with their own backup code.</dd>
+<dt>Backups</dt><dd>Android cloud backup and device-to-device transfer take only the automatic backup from the app, and only if you turned it on (<a href="#automatic-backup">4.19</a>). Otherwise you create a backup yourself (<a href="#backup-calendar-file-budget-image-and-sharing">4.4</a>). Both are encrypted with their own backup code.</dd>
 <dt>Transmission</dt><dd>HTTPS only.</dd>
 <dt>Screenshot protection</dt><dd>optional (<a href="#screenshot-protection">4.15</a>).</dd>
 <dt>What is not encrypted</dt><dd>Caches for place previews and photos are stored unencrypted on the device while the app is unlocked. They are deleted when it locks, as is the app view's cache of map tiles and photos. The app keeps the map area in memory only. Outside TravelFlow, the trip calendar (<a href="#trip-in-the-device-calendar">4.5</a>) and the text of notifications (<a href="#reminders-and-daily-briefing">4.6</a>) are also stored.</dd>
@@ -425,6 +444,7 @@ Email: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 <p>You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20 GDPR).</p>
 <p>As I do not store any data about you, I can generally not provide information about stored data. You manage your trip data yourself in the app:</p>
 <dl class="fakten">
+<dt>stop sharing</dt><dd>“Leave shared trip” or, as organizer, “Stop sharing” deletes your data in the mailbox immediately (<a href="#sharing-a-trip">4.18</a>).</dd>
 <dt>change and remove</dt><dd>directly in the trip. You delete a whole trip permanently in the archive, and everything at once with “Delete all data” in the settings.</dd>
 <dt>take it with you</dt><dd>as a backup or calendar file (<a href="#backup-calendar-file-budget-image-and-sharing">4.4</a>).</dd>
 <dt>turn off</dt><dd>turn travel alerts off in the settings. The app only loads the map and place photos when you view them.</dd>
@@ -457,7 +477,7 @@ Promenade 18<br>
 
       <section id="version">
         <h2>Version</h2>
-<p>Last updated: 28 November 2026 · Version 1.9</p>
+<p>Last updated: 28 November 2026 · Version 1.10</p>
 <p>This policy is available in German and English. The German version is legally binding.</p>
       </section>
 

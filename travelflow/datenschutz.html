@@ -135,7 +135,7 @@
 
       <section id="kurzfassung">
         <h2>Kurzfassung</h2>
-<p>Diese Erklärung gilt für die Android-App TravelFlow. Sie funktioniert <strong>ohne Konto</strong>. Deine Reisepläne bleiben auf deinem Gerät und sind dort standardmäßig verschlüsselt. Ich habe keinen Zugriff darauf.</p>
+<p>Diese Erklärung gilt für die Android-App TravelFlow. Sie funktioniert <strong>ohne Konto</strong>. Deine Reisepläne bleiben auf deinem Gerät und sind dort standardmäßig verschlüsselt. Ich habe keinen Zugriff darauf. Teilst du eine Reise, geht sie Ende-zu-Ende-verschlüsselt über meinen Briefkasten-Dienst an die Personen, die du zulässt; ich kann sie nicht lesen (<a href="#reise-teilen">3.18</a>).</p>
 <p>Einige Funktionen laden Inhalte aus dem Internet: Karte, Ortssuche, Ortsfotos, Wechselkurse, Flugdaten und die Reisehinweise. Dabei erhalten die genannten Dienste deine IP-Adresse und nur das, was die Funktion braucht, zum Beispiel einen Suchbegriff oder eine Flugnummer.</p>
 <p>Es gibt <strong>keine Werbung, kein Tracking und keine Analyse</strong>.</p>
       </section>
@@ -155,7 +155,7 @@ E-Mail: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
       <section id="welche-daten-wofuer-auf-welcher-rechtsgrundlage">
         <h2>Welche Daten, wofür, auf welcher Rechtsgrundlage</h2>
 <p>Du bist nicht verpflichtet, Daten bereitzustellen. Ohne Internetverbindung fehlen Karte, Ortssuche, Fotos, aktuelle Kurse, Flugdaten und Reisehinweise. Die Reiseplanung selbst funktioniert offline.</p>
-<p>Was auf deinem Gerät liegt, bleibt dort, bis du es löschst oder die App deinstallierst. „Alle Daten löschen“ in den Einstellungen und eine Deinstallation entfernen alle App-Daten. Dateien, die du selbst gespeichert oder an andere Apps geteilt hast (Sicherung, Kalenderdatei, Budgetbild), bleiben dort, bis du sie entfernst; die Kopie zum Teilen löscht TravelFlow beim nächsten Start. Reisekalender, die du angelegt hast, entfernt „Alle Daten löschen“ mit; nach einer Deinstallation bleiben sie, bis du sie entfernst.</p>
+<p>Was auf deinem Gerät liegt, bleibt dort, bis du es löschst oder die App deinstallierst. „Alle Daten löschen“ in den Einstellungen und eine Deinstallation entfernen alle App-Daten. Dateien, die du selbst gespeichert oder an andere Apps geteilt hast (Sicherung, Kalenderdatei, Budgetbild), bleiben dort, bis du sie entfernst; die Kopie zum Teilen löscht TravelFlow beim nächsten Start. Reisekalender, die du angelegt hast, entfernt „Alle Daten löschen“ mit; nach einer Deinstallation bleiben sie, bis du sie entfernst. Hast du die automatische Sicherung eingeschaltet, bleibt nach einer Deinstallation die verschlüsselte Kopie bei Google (<a href="#automatische-sicherung">3.19</a>).</p>
 <p>Was beim Abruf aus dem Internet allgemein übertragen wird (IP-Adresse, Uhrzeit, App-Umgebung), steht in Abschnitt <a href="#empfaenger-und-dienste-dritter">6</a>.</p>
 <h3 id="reiseplanung">3.1 Reiseplanung</h3>
 <dl class="fakten">
@@ -282,6 +282,24 @@ E-Mail: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 </dl>
 <h3 id="altersgrenze">3.17 Altersgrenze</h3>
 <p>TravelFlow richtet sich an Personen ab 16 Jahren und nicht an Kinder.</p>
+<h3 id="reise-teilen">3.18 Reise teilen</h3>
+<dl class="fakten">
+<dt>Daten</dt><dd>die geteilte Reise ohne Notizen und Anhänge, Buchungsnummern, Sitzplätze und Kosten nur, wenn der Organisator sie freigibt; dazu der Name, den du beim Teilen eingibst, und deine Rolle. Auf dem Server liegen davon nur verschlüsselte Stände, zufällige Kennungen, Prüfwerte der Zugangsnachweise, Rollen, Größen und Zeitpunkte. Beim Abruf sieht der Server deine IP-Adresse.</dd>
+<dt>Zweck</dt><dd>eine Reise mit Personen planen, die du einlädst und zulässt.</dd>
+<dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO; du startest das Teilen, lädst ein, trittst bei und aktualisierst selbst.</dd>
+<dt>Empfänger</dt><dd>die Personen, die der Organisator zulässt; mein Briefkasten-Dienst bei Cloudflare (<a href="#netlify-und-cloudflare">6.9</a>, <a href="#server-von-juek3y">7</a>). Die Schlüssel kennen nur die Geräte der Teilnehmer, nicht ich und nicht Cloudflare.</dd>
+<dt>Speicherdauer</dt><dd>Ein Stand wird gelöscht, sobald alle anderen ihn abgeholt haben, spätestens nach 30 Tagen. Ein Postfach ohne Abruf seit 180 Tagen wird gelöscht, eines, dem nach 7 Tagen noch niemand beigetreten ist, schon dann (frühestens, wenn die Einladung abgelaufen ist). Damit ein entfernter Zugang als „entfernt“ erkannt wird, bleibt sein Prüfwert 180 Tage gespeichert. „Teilen beenden“, „Nicht mehr teilen“ und „Alle Daten löschen“ löschen dein Fach bzw. das ganze Postfach sofort.</dd>
+<dt>Was der Server trotzdem sieht</dt><dd>welche IP-Adressen dasselbe Postfach nutzen, wann und wie viel. Daraus lässt sich erkennen, wer mit wem eine Reise teilt, aber nicht, wohin.</dd>
+</dl>
+<h3 id="automatische-sicherung">3.19 Automatische Sicherung</h3>
+<dl class="fakten">
+<dt>Daten</dt><dd>eine verschlüsselte Sicherung (<code>.tflow</code>) aller Reisen, wie in <a href="#sicherung-kalenderdatei-budgetbild-und-teilen">3.4</a>. Ist sie größer als 24 MB, fehlen darin die Anhänge.</dd>
+<dt>Zweck</dt><dd>deine Reisen auf einem neuen Gerät wiederherstellen, ohne dass du an eine Sicherung denken musst.</dd>
+<dt>Ablauf</dt><dd>Nur wenn du sie einschaltest (beim Anlegen der ersten Reise oder in den Einstellungen). Die App zeigt dir einmal einen Sicherungscode und schreibt die Datei nach dem Speichern höchstens alle 10 Minuten neu. Die Android-Sicherung deines Geräts nimmt nur diese Datei mit, sonst nichts aus der App.</dd>
+<dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO; du schaltest sie selbst ein und aus.</dd>
+<dt>Empfänger</dt><dd>Google über die Android-Sicherung deines Google-Kontos, wenn sie auf deinem Gerät eingeschaltet ist (<a href="#google-play">6.11</a>). Google erhält nur die verschlüsselte Datei; öffnen lässt sie sich nur mit deinem Sicherungscode, den weder ich noch Google kennen.</dd>
+<dt>Speicherdauer</dt><dd>„Ausschalten“ und „Alle Daten löschen“ löschen die Datei auf dem Gerät; die Kopie bei Google ersetzt Android bei der nächsten Sicherung. Nach einer Deinstallation bewahrt Google die letzte Sicherung nach seinen Regeln auf; sie verfällt, wenn du das Gerät 57 Tage nicht nutzt. Eine Sicherung, die Android vom alten Telefon zurückspielt, bleibt, bis du sie wiederherstellst (dann läuft sie mit demselben Code weiter) oder löschst.</dd>
+</dl>
       </section>
 
       <section id="speichern-und-zugriff-auf-dem-geraet-25-tdddg">
@@ -368,7 +386,7 @@ E-Mail: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 <h3 id="google-maps-und-apple-maps">6.10 Google Maps und Apple Maps</h3>
 <p>Nur wenn du „Navigation starten“ antippst oder einen Ort in der Karten-App suchen lässt, öffnet sich Google Maps oder Apple Maps mit dem Ziel. Ab dann gilt die Datenschutzerklärung dieses Anbieters.</p>
 <h3 id="google-play">6.11 Google Play</h3>
-<p>TravelFlow wird über Google Play vertrieben. Beim Start fragt die App über Google Play, ob ein Update bereitsteht. Für Download, Updates und diese Abfrage ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, eigenständig verantwortlich. Hast du in Android zugestimmt, Nutzungs- und Diagnosedaten mit Google zu teilen, stellt Google mir daraus zusammengefasste Statistiken und Absturzberichte ohne Bezug zu deiner Person bereit. Datenschutzerklärung: <a href="https://policies.google.com/privacy">policies.google.com</a></p>
+<p>TravelFlow wird über Google Play vertrieben. Beim Start fragt die App über Google Play, ob ein Update bereitsteht. Für Download, Updates, diese Abfrage und die Android-Sicherung (<a href="#automatische-sicherung">3.19</a>) ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, eigenständig verantwortlich. Hast du in Android zugestimmt, Nutzungs- und Diagnosedaten mit Google zu teilen, stellt Google mir daraus zusammengefasste Statistiken und Absturzberichte ohne Bezug zu deiner Person bereit. Datenschutzerklärung: <a href="https://policies.google.com/privacy">policies.google.com</a></p>
 <h3 id="e-mail-google-workspace">6.12 E-Mail (Google Workspace)</h3>
 <p>Schreibst du mir eine E-Mail, liegt sie in meinem Postfach bei Google Workspace. Anbieter ist Google Ireland Limited (Anschrift <a href="#google-play">6.11</a>) als Auftragsverarbeiter nach Art. 28 DSGVO. Dabei kann Google Daten an die Google LLC in den USA übermitteln (<a href="#uebermittlung-in-drittlaender">6.13</a>).</p>
 <h3 id="uebermittlung-in-drittlaender">6.13 Übermittlung in Drittländer</h3>
@@ -384,10 +402,11 @@ E-Mail: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 
       <section id="server-von-juek3y">
         <h2>Server von JueK3y</h2>
-<p>Ich betreibe keinen Server, der deine Reisedaten empfängt. Es gibt drei kleine Vermittlungsdienste unter api.juek3y.com, betrieben bei Cloudflare (<a href="#netlify-und-cloudflare">6.9</a>). Sie sorgen dafür, dass die Anbieter dahinter deine IP-Adresse nicht sehen:</p>
+<p>Ich betreibe keinen Server, der deine Reisedaten lesen kann. Unter api.juek3y.com laufen bei Cloudflare (<a href="#netlify-und-cloudflare">6.9</a>) drei kleine Vermittlungsdienste, die dafür sorgen, dass die Anbieter dahinter deine IP-Adresse nicht sehen, und ein Briefkasten für geteilte Reisen:</p>
 <ul>
 <li><strong>Ortssuche</strong> (<a href="#ortssuche">3.9</a>): Hier kommen an: Suchbegriff bzw. angetippte Koordinaten, Sprachangabe, Suchbereich bzw. Bezugspunkt und deine IP-Adresse. Weitergegeben an komoot (Vorschläge) bzw. Nominatim wird nur die Suche.</li>
 <li><strong>Flugdaten</strong> (<a href="#flugdaten">3.10</a>): Hier kommen an: Flugnummer, Datum und deine IP-Adresse. Weitergegeben an den Flugdaten-Anbieter werden nur Flugnummer und Datum.</li>
+<li><strong>Briefkasten für geteilte Reisen</strong> (<a href="#reise-teilen">3.18</a>): Hier kommen an: verschlüsselte Stände, Einladungen und Beitrittsanfragen, zufällige Kennungen, Zugangsnachweise und deine IP-Adresse. Gespeichert werden nur die verschlüsselten Inhalte, Prüfwerte der Zugangsnachweise, Rollen und Zeitpunkte, nie deine IP-Adresse. Abgelehnte Zugriffe zählt der Dienst nur als Zahl je Grund und Tag.</li>
 <li><strong>Medien</strong> (<a href="#ortsfotos">3.11</a>, <a href="#reisehinweise">3.13</a>): Hier kommen an: Name bzw. Kennung des Ortes oder Dateiname des Bildes bzw. der Abruf der US-Reisehinweise, und deine IP-Adresse. Weitergegeben an Wikimedia bzw. das US-Außenministerium wird nur die Anfrage.</li>
 </ul>
 <p><strong>Wie lange es bleibt:</strong></p>
@@ -407,7 +426,7 @@ E-Mail: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 <dl class="fakten">
 <dt>Verschlüsselung</dt><dd>Deine Reisedaten liegen in einer Datenbank im App-eigenen Speicher. Im Standardmodus ist sie mit AES-GCM (256 Bit) verschlüsselt; der Schlüssel liegt im geschützten Schlüsselspeicher von Android (Keystore). Du kannst in den Einstellungen auf unverschlüsselte Speicherung umschalten.</dd>
 <dt>Entsperren</dt><dd>Im Standardmodus gibt Android den Schlüssel erst frei, wenn du dich mit Fingerabdruck, Gesicht oder der Displaysperre deines Geräts bestätigst.</dd>
-<dt>Sicherungen</dt><dd>Die App schließt sich von der Android-Cloud-Sicherung und der Geräteübertragung aus. Eine Sicherung erstellst du selbst (<a href="#sicherung-kalenderdatei-budgetbild-und-teilen">3.4</a>); sie ist mit einem eigenen Sicherungscode verschlüsselt.</dd>
+<dt>Sicherungen</dt><dd>Die Android-Cloud-Sicherung und die Geräteübertragung nehmen aus der App nur die automatische Sicherung mit, und nur, wenn du sie eingeschaltet hast (<a href="#automatische-sicherung">3.19</a>). Sonst erstellst du eine Sicherung selbst (<a href="#sicherung-kalenderdatei-budgetbild-und-teilen">3.4</a>). Beide sind mit einem eigenen Sicherungscode verschlüsselt.</dd>
 <dt>Übertragung</dt><dd>nur über HTTPS.</dd>
 <dt>Screenshot-Schutz</dt><dd>optional (<a href="#screenshot-schutz">3.15</a>).</dd>
 <dt>Was nicht verschlüsselt ist</dt><dd>Zwischenspeicher für Ortsvorschauen und Ortsfotos liegen unverschlüsselt auf dem Gerät, solange die App entsperrt ist. Beim Sperren werden sie gelöscht, ebenso der Zwischenspeicher der App-Ansicht mit Kartenkacheln und Fotos. Den Kartenausschnitt hält die App nur im Arbeitsspeicher. Außerhalb von TravelFlow liegen außerdem der Reisekalender (<a href="#reise-im-geraetekalender">3.5</a>) und die Texte von Benachrichtigungen (<a href="#erinnerungen-und-tagesueberblick">3.6</a>).</dd>
@@ -419,6 +438,7 @@ E-Mail: <a href="mailto:hello@juek3y.com">hello@juek3y.com</a>
 <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20 DSGVO).</p>
 <p>Da ich keine Daten über dich speichere, kann ich in der Regel keine Auskunft über gespeicherte Daten geben. Deine Reisedaten verwaltest du selbst in der App:</p>
 <dl class="fakten">
+<dt>Teilen beenden</dt><dd>„Nicht mehr teilen“ bzw. als Organisator „Teilen beenden“ löscht deine Daten im Briefkasten sofort (<a href="#reise-teilen">3.18</a>).</dd>
 <dt>ändern und entfernen</dt><dd>direkt in der Reise. Eine ganze Reise löschst du endgültig im Archiv, alles auf einmal mit „Alle Daten löschen“ in den Einstellungen.</dd>
 <dt>mitnehmen</dt><dd>als Sicherung oder Kalenderdatei (<a href="#sicherung-kalenderdatei-budgetbild-und-teilen">3.4</a>).</dd>
 <dt>abschalten</dt><dd>Die Reisehinweise schaltest du in den Einstellungen ab. Karte und Ortsfotos lädt die App nur, wenn du sie ansiehst.</dd>
@@ -451,7 +471,7 @@ Promenade 18<br>
 
       <section id="stand">
         <h2>Stand</h2>
-<p>Stand: 28.11.2026 · Version 1.9</p>
+<p>Stand: 28.11.2026 · Version 1.10</p>
 <p>Diese Erklärung gibt es auf Deutsch und Englisch. Maßgeblich ist die deutsche Fassung.</p>
       </section>
 

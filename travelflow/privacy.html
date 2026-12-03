@@ -110,7 +110,7 @@
     <p class="kind">TravelFlow · an app by JueK3y</p>
     <h1>Privacy Policy</h1>
     <div class="rule" aria-hidden="true"></div>
-    <p class="stand">Last updated: <time datetime="2026-11-28">28 November 2026</time></p>
+    <p class="stand">Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
 
     <nav class="toc" aria-labelledby="toc-titel">
       <h2 id="toc-titel">Contents</h2>
@@ -290,7 +290,7 @@ Email: <!--email_off--><a href="mailto:hello@juek3y.com">hello@juek3y.com</a><!-
 <p>TravelFlow is intended for people aged 16 and over and is not directed at children.</p>
 <h3 id="sharing-a-trip">4.18 Sharing a trip</h3>
 <dl class="fakten">
-<dt>Data</dt><dd>the shared trip without notes and attachments; booking numbers, seats and costs only if the organizer allows it; plus the name you enter when sharing and your role. The server only holds encrypted versions, random IDs, check values of the access credentials, roles, sizes and times. When you fetch, the server sees your IP address.</dd>
+<dt>Data</dt><dd>the shared trip without notes and attachments; booking numbers, seats and costs only if the organizer allows it; expenses, who paid them, who carries which share, settlement payments and the names of people without the app only if the organizer turns on “Split expenses together”; plus the name you enter when sharing and your role. The server only holds encrypted versions, random IDs, check values of the access credentials, roles, sizes and times. When you fetch, the server sees your IP address.</dd>
 <dt>Purpose</dt><dd>plan a trip with people you invite and approve.</dd>
 <dt>Legal basis</dt><dd>Art. 6(1)(b) GDPR; you start sharing, invite, join and update yourself.</dd>
 <dt>Recipients</dt><dd>the people the organizer approves; my mailbox service on Cloudflare (<a href="#netlify-and-cloudflare">7.9</a>, <a href="#juek3y-servers">8</a>). Only the participants' devices know the keys, not me and not Cloudflare.</dd>
@@ -305,6 +305,15 @@ Email: <!--email_off--><a href="mailto:hello@juek3y.com">hello@juek3y.com</a><!-
 <dt>Legal basis</dt><dd>Art. 6(1)(b) GDPR; you turn it on and off yourself.</dd>
 <dt>Recipients</dt><dd>Google, through the Android backup of your Google account, if it is turned on on your device (<a href="#google-play">7.11</a>). Google only receives the encrypted file; it opens only with your backup code, which neither I nor Google know.</dd>
 <dt>Retention</dt><dd>“Turn off” and “Delete all data” delete the file on the device; Android replaces the copy at Google with the next backup. After uninstalling, Google keeps the last backup under its own rules; it expires if you don’t use the device for 57 days. A backup that Android restores from your old phone stays until you restore it (it then continues with the same code) or delete it.</dd>
+</dl>
+<h3 id="scanning-a-qr-code">4.20 Scanning a QR code</h3>
+<dl class="fakten">
+<dt>Data</dt><dd>the camera image while the scanner is open.</dd>
+<dt>Purpose</dt><dd>join a shared trip without typing the link.</dd>
+<dt>How it works</dt><dd>only when you tap “Scan QR code” on “Join trip”. The app reads the code itself on your device and only keeps the invite link it read. The camera turns off as soon as the scanner closes. Permission: <a href="#camera">6.7</a>.</dd>
+<dt>Legal basis</dt><dd>Art. 6(1)(b) GDPR; you start the scanner yourself.</dd>
+<dt>Recipients</dt><dd>none. The image never leaves the device.</dd>
+<dt>Retention</dt><dd>the image is not stored; the link only while you are on “Join trip”.</dd>
 </dl>
       </section>
 
@@ -358,6 +367,12 @@ Email: <!--email_off--><a href="mailto:hello@juek3y.com">hello@juek3y.com</a><!-
 <dt>What for</dt><dd>Scheduled reminders survive a restart</dd>
 <dt>Without it</dt><dd>Reminders are missing after a restart until you open the app. Android grants it without a prompt.</dd>
 <dt>Leaves the device</dt><dd>No.</dd>
+</dl>
+<h3 id="camera">6.7 Camera</h3>
+<dl class="fakten">
+<dt>What for</dt><dd>“Scan QR code” on “Join trip” (<a href="#scanning-a-qr-code">4.20</a>)</dd>
+<dt>Without it</dt><dd>You paste the invite link or open it from the message.</dd>
+<dt>Leaves the device</dt><dd>No. The image is only read, not stored.</dd>
 </dl>
       </section>
 
@@ -477,7 +492,7 @@ Promenade 18<br>
 
       <section id="version">
         <h2>Version</h2>
-<p>Last updated: 28 November 2026 · Version 1.10</p>
+<p>Last updated: 3 December 2026 · Version 1.11</p>
 <p>This policy is available in German and English. The German version is legally binding.</p>
       </section>
 

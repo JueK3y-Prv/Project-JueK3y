@@ -110,7 +110,7 @@
     <p class="kind">TravelFlow · eine App von JueK3y</p>
     <h1>Datenschutzerklärung</h1>
     <div class="rule" aria-hidden="true"></div>
-    <p class="stand">Stand: <time datetime="2026-11-28">28.11.2026</time></p>
+    <p class="stand">Stand: <time datetime="2026-12-03">03.12.2026</time></p>
 
     <nav class="toc" aria-labelledby="toc-titel">
       <h2 id="toc-titel">Inhalt</h2>
@@ -284,7 +284,7 @@ E-Mail: <!--email_off--><a href="mailto:hello@juek3y.com">hello@juek3y.com</a><!
 <p>TravelFlow richtet sich an Personen ab 16 Jahren und nicht an Kinder.</p>
 <h3 id="reise-teilen">3.18 Reise teilen</h3>
 <dl class="fakten">
-<dt>Daten</dt><dd>die geteilte Reise ohne Notizen und Anhänge, Buchungsnummern, Sitzplätze und Kosten nur, wenn der Organisator sie freigibt; dazu der Name, den du beim Teilen eingibst, und deine Rolle. Auf dem Server liegen davon nur verschlüsselte Stände, zufällige Kennungen, Prüfwerte der Zugangsnachweise, Rollen, Größen und Zeitpunkte. Beim Abruf sieht der Server deine IP-Adresse.</dd>
+<dt>Daten</dt><dd>die geteilte Reise ohne Notizen und Anhänge; Buchungsnummern, Sitzplätze und Kosten nur, wenn der Organisator sie freigibt; Ausgaben, wer sie bezahlt hat, wer welchen Anteil trägt, Ausgleichszahlungen und die Namen von Personen ohne App nur, wenn der Organisator „Ausgaben gemeinsam abrechnen“ einschaltet; dazu der Name, den du beim Teilen eingibst, und deine Rolle. Auf dem Server liegen davon nur verschlüsselte Stände, zufällige Kennungen, Prüfwerte der Zugangsnachweise, Rollen, Größen und Zeitpunkte. Beim Abruf sieht der Server deine IP-Adresse.</dd>
 <dt>Zweck</dt><dd>eine Reise mit Personen planen, die du einlädst und zulässt.</dd>
 <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO; du startest das Teilen, lädst ein, trittst bei und aktualisierst selbst.</dd>
 <dt>Empfänger</dt><dd>die Personen, die der Organisator zulässt; mein Briefkasten-Dienst bei Cloudflare (<a href="#netlify-und-cloudflare">6.9</a>, <a href="#server-von-juek3y">7</a>). Die Schlüssel kennen nur die Geräte der Teilnehmer, nicht ich und nicht Cloudflare.</dd>
@@ -299,6 +299,15 @@ E-Mail: <!--email_off--><a href="mailto:hello@juek3y.com">hello@juek3y.com</a><!
 <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO; du schaltest sie selbst ein und aus.</dd>
 <dt>Empfänger</dt><dd>Google über die Android-Sicherung deines Google-Kontos, wenn sie auf deinem Gerät eingeschaltet ist (<a href="#google-play">6.11</a>). Google erhält nur die verschlüsselte Datei; öffnen lässt sie sich nur mit deinem Sicherungscode, den weder ich noch Google kennen.</dd>
 <dt>Speicherdauer</dt><dd>„Ausschalten“ und „Alle Daten löschen“ löschen die Datei auf dem Gerät; die Kopie bei Google ersetzt Android bei der nächsten Sicherung. Nach einer Deinstallation bewahrt Google die letzte Sicherung nach seinen Regeln auf; sie verfällt, wenn du das Gerät 57 Tage nicht nutzt. Eine Sicherung, die Android vom alten Telefon zurückspielt, bleibt, bis du sie wiederherstellst (dann läuft sie mit demselben Code weiter) oder löschst.</dd>
+</dl>
+<h3 id="qr-code-scannen">3.20 QR-Code scannen</h3>
+<dl class="fakten">
+<dt>Daten</dt><dd>das Kamerabild, solange der Scanner offen ist.</dd>
+<dt>Zweck</dt><dd>einer geteilten Reise beitreten, ohne den Link abzutippen.</dd>
+<dt>Ablauf</dt><dd>Nur wenn du auf „Reise beitreten“ „QR-Code scannen“ antippst. Die App liest den Code selbst auf deinem Gerät aus und übernimmt nur den gelesenen Einladungslink. Sobald der Scanner schließt, geht die Kamera aus. Berechtigung: <a href="#kamera">5.7</a>.</dd>
+<dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO; du startest den Scanner selbst.</dd>
+<dt>Empfänger</dt><dd>keine. Das Bild verlässt das Gerät nicht.</dd>
+<dt>Speicherdauer</dt><dd>Das Bild wird nicht gespeichert; der Link nur so lange, wie du auf „Reise beitreten“ bist.</dd>
 </dl>
       </section>
 
@@ -352,6 +361,12 @@ E-Mail: <!--email_off--><a href="mailto:hello@juek3y.com">hello@juek3y.com</a><!
 <dt>Wofür</dt><dd>Geplante Erinnerungen überstehen einen Neustart</dd>
 <dt>Ohne sie</dt><dd>Erinnerungen fehlen nach einem Neustart, bis du die App öffnest. Android erteilt sie ohne Rückfrage.</dd>
 <dt>Verlässt das Gerät</dt><dd>Nein.</dd>
+</dl>
+<h3 id="kamera">5.7 Kamera</h3>
+<dl class="fakten">
+<dt>Wofür</dt><dd>„QR-Code scannen“ auf „Reise beitreten“ (<a href="#qr-code-scannen">3.20</a>)</dd>
+<dt>Ohne sie</dt><dd>Du fügst den Einladungslink ein oder öffnest ihn aus der Nachricht.</dd>
+<dt>Verlässt das Gerät</dt><dd>Nein. Das Bild wird nur gelesen, nicht gespeichert.</dd>
 </dl>
       </section>
 
@@ -471,7 +486,7 @@ Promenade 18<br>
 
       <section id="stand">
         <h2>Stand</h2>
-<p>Stand: 28.11.2026 · Version 1.10</p>
+<p>Stand: 03.12.2026 · Version 1.11</p>
 <p>Diese Erklärung gibt es auf Deutsch und Englisch. Maßgeblich ist die deutsche Fassung.</p>
       </section>
 

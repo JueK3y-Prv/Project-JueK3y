@@ -50,7 +50,7 @@ src/js/start/texte.de.js      alle Texte der Startseite, deutsch
 src/js/start/texte.en.js      dieselben Texte, englisch
 src/js/start/buehne.js        die Bühne: Bewegung, Welten, Übergänge
 src/js/start/projekt.js       Aufbau der Projektseiten, für alle Apps gleich
-src/js/start/linie.js         die bewegliche Linie auf den Projektseiten
+src/js/start/probe.js         das Stück zum Ausprobieren auf jeder Projektseite
 src/js/lib/                   three.js und GSAP, selbst ausgeliefert
 src/fonts/, src/img/          Schriften und Bilder
 netlify/functions/store.mjs    Angaben und Bilder der Apps aus dem Play Store
@@ -67,7 +67,7 @@ docs/                         Entwurfsdokument der Website
 4. Bei einer App die Adresse in `netlify.toml` eintragen.
 5. `npm test` ausführen.
 
-Jede App hat dieselben Abschnitte: Worum es geht, Was die App kann, Was mir wichtig ist, Auf einen Blick. Texte dafür: `story`, `can`, `values` und `info`. Nur `values` darf fehlen.
+Jede Projektseite ist gleich aufgebaut: eine Frage (`ask`) mit kurzer Antwort (`answer`), etwas zum Ausprobieren (`demo`), die Bilder aus dem Play Store und was mit Absicht fehlt (`without`). Das Ausprobieren ist für jede App eine eigene Funktion in `probe.js`.
 
 ### Sprache
 

@@ -5,7 +5,7 @@ import { APPS as APP_LIST, SERIEN, MAIL, LINKS } from './inhalt.js';
 import de from './texte.de.js';
 import en from './texte.en.js';
 import { projekt } from './projekt.js';
-import { linie } from './linie.js';
+import { probe } from './probe.js';
 
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'de';   // the address decides the language, see src/js/einstellungen.js
 const TX = LANG === 'en' ? en : de;
@@ -80,23 +80,23 @@ const REGION = navigator.language || LANG;                            // words f
   // the page of an app: built from the same lists as everything else
   const detail = $('#detail'), din = $('#d-in'), openBtn = $('#open'), openL = $('#open-l'), langA = $('#lang'), canon = $('link[rel=canonical]'), descM = $('meta[name=description]');
   const HOME = { title: document.title, lang: langA.getAttribute('href'), canon: canon ? canon.href : '', desc: descM ? descM.content : '' };
-  let pageLine = null;                                                      // the line of the open page, see linie.js
+  let played = null;                                                      // what can be tried out on the open page, see probe.js
   const fill = a => { const next = APPS[(APPS.indexOf(a) + 1) % APPS.length];
     din.style.setProperty('--app', a.accent);
     din.innerHTML = `<div class="d-bar"><button class="back" id="back">← ${txt('detail.back')}</button><span class="mono">${a.line}</span></div>`
     + `<header class="d-top"><div class="d-head">${a.icon ? `<img src="${a.icon}" alt="" width="112" height="112">` : ''}<h2>${a.name}</h2></div>`
-    + `<div class="d-intro"><p class="d-lead">${a.desc}</p>${a.store ? `<a class="pillbtn" href="${a.store}" target="_blank" rel="noopener">${a.storeLabel} <span aria-hidden="true">↗</span></a>` : ''}</div><div class="d-line"></div></header>`
-    + PAGE.sections(a, 'h3')
+    + `<div class="d-intro"><p class="d-lead">${a.desc}</p>${a.store ? `<a class="pillbtn" href="${a.store}" target="_blank" rel="noopener">${a.storeLabel} <span aria-hidden="true">↗</span></a>` : ''}</div></header>`
+    + PAGE.sections(a, 'h3', true)
     + (next !== a ? `<a class="d-next" id="next" href="${BASE + next.id}"><span class="d-kind">${txt('page.next')}</span><b>${next.name} <span aria-hidden="true">→</span></b></a>` : '')
     + `<p class="d-legal mono">${a.legal.concat([[txt('legal.imprint.label'), txt('legal.imprint.path')]]).map(l => `<a href="${l[1]}">${l[0]}</a>`).join(' · ')}</p>`;
-    pageLine = linie(din.querySelector('.d-line'), a.scene); PAGE.fillStore(a, din); };
+    if (played) played.stop(); played = probe(din, detail, a, { region: REGION }); PAGE.fillStore(a, din); };
   // title, language switch, canonical address and description follow the open page
   const markPage = i => { const a = APPS[i]; document.title = a ? `${a.name} · JueK3y` : HOME.title; langA.setAttribute('href', a ? HOME.lang + a.id : HOME.lang);
     if (canon) canon.href = a ? location.origin + BASE + a.id : HOME.canon; if (descM) descM.content = a ? a.desc : HOME.desc; };
   const showDetail = i => { fill(APPS[i]); markPage(i); detail.classList.add('on'); detail.scrollTop = 0; detail.setAttribute('aria-hidden', 'false'); root.style.overflow = 'hidden'; };
   // straight to an app's address: its page is there at once, the stage gets ready behind it
   const early = appAt();
-  if (early >= 0) { showDetail(early); detail.style.clipPath = 'none'; pageLine.play(250); }
+  if (early >= 0) { showDetail(early); detail.style.clipPath = 'none'; }
 
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -614,7 +614,7 @@ const REGION = navigator.language || LANG;                            // words f
     let shown = -1, dOpen = false, dIdx = -1, pushed = false, closing = false;
     const station = i => { const p = (i + 1) * STEP * .44 / ULAST, o = root.style.overflow; root.style.overflow = ''; scrollTo(0, (root.scrollHeight - innerHeight) * p); root.style.overflow = o; pT = pS = p; vel = 0; skip = true; };
     const reach = () => { const dx = dotPos.x * W, dy = (1 - dotPos.y) * H; return [dx, dy, Math.hypot(Math.max(dx, W - dx), Math.max(dy, H - dy)) + 40]; };
-    const openDetail = (i, how) => { if (i < 0 || dOpen) return; dOpen = true; dIdx = i; if (how !== 'direct') { showDetail(i); pageLine.play(520); }
+    const openDetail = (i, how) => { if (i < 0 || dOpen) return; dOpen = true; dIdx = i; if (how !== 'direct') { showDetail(i); }
       if (how === 'click') { history.scrollRestoration = 'manual'; history.pushState({ app: APPS[i].id }, '', BASE + APPS[i].id); pushed = true; }
       if (how === 'direct') gsap.set(detail, { clipPath: 'none' });
       else { const [dx, dy, R] = reach(); gsap.fromTo(detail, { clipPath: `circle(0px at ${dx}px ${dy}px)` }, { clipPath: `circle(${R}px at ${dx}px ${dy}px)`, duration: .95, ease: 'expo.inOut' });
@@ -622,7 +622,7 @@ const REGION = navigator.language || LANG;                            // words f
       setTimeout(() => { const b = $('#back'); if (b) b.focus({ preventScroll: true }); }, 80); };
     // on to the next app: the page changes in place and takes over the address, so "back" still leads to the start page, now to the station of this app
     const nextDetail = i => { history.replaceState({ app: APPS[i].id }, '', BASE + APPS[i].id); dIdx = i;
-      gsap.to(din.children, { opacity: 0, y: -16, duration: .22, ease: 'power2.in', onComplete: () => { if (!dOpen || closing || dIdx !== i) return; showDetail(i); station(i); pageLine.play(150);
+      gsap.to(din.children, { opacity: 0, y: -16, duration: .22, ease: 'power2.in', onComplete: () => { if (!dOpen || closing || dIdx !== i) return; showDetail(i); station(i);
         gsap.fromTo(din.children, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06 }); $('#back').focus({ preventScroll: true }); } }); };
     const closeDetail = how => { if (!dOpen || closing) return;
       if (how !== 'pop' && pushed) return history.back();                  // opened from this page: walk back, popstate closes it

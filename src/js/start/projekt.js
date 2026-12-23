@@ -1,13 +1,10 @@
-/* Die Seite eines Projekts. Jede App hat dieselben Abschnitte in derselben Reihenfolge:
-     Kopf · Bilder · Worum es geht · Was die App kann · Was mir wichtig ist · Auf einen Blick · Nächste App
-   Was fehlt, fällt weg. Die Wörter stehen in texte.de.js und texte.en.js unter apps.<id>.
-   Bilder, Preis, Version und Daten holt die Seite aus dem Play Store (netlify/functions/store.mjs), hier steht nichts davon fest.
-   Gebraucht von der Unterseite der Bühne und von der schlichten Seite ohne Bühne. */
+/* Die Seite eines Projekts. Jede App hat dieselben Teile in derselben Reihenfolge:
+     Kopf · eine Frage mit kurzer Antwort · etwas zum Ausprobieren · Bilder · Fehlt mit Absicht · Angaben · Nächste App
+   Was fehlt, fällt weg. Die Wörter stehen in texte.de.js und texte.en.js unter apps.<id>, das Ausprobieren in probe.js.
+   Bilder, Preis und Version holt die Seite aus dem Play Store (netlify/functions/store.mjs), hier steht nichts davon fest.
+   Gebraucht von der Unterseite der Bühne und von der schlichten Seite ohne Bühne (dort ohne das Ausprobieren). */
 
 const SKELETON = 4;   // so viele leere Rahmen stehen, bis die Bilder da sind
-const rows = (list, cls) => `<dl class="d-rows${cls || ''}">${list.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
-const sec = (h, title, body, attr) => `<section class="d-sec"${attr || ''}><${h} class="d-kind">${title}</${h}>${body}</section>`;
-const pairs = o => Object.values(o).map(v => [v.title, v.text]);
 
 export const projekt = ({ txt, lang }) => {
   const words = (navigator.language || '').startsWith(lang) ? navigator.language : lang;
@@ -22,25 +19,22 @@ export const projekt = ({ txt, lang }) => {
 
   // what the store knows comes from the store; words written by hand fill in the rest
   const info = (a, s) => {
-    const own = a.info || {}, v = Object.assign({}, own), out = [];
+    const v = Object.assign({}, a.info);
     if (a.status) v.state = txt('status.' + a.status);
     if (s) {
       if (s.android) v.device = txt('page.android', { n: String(s.android).replace(/\.0$/, '') });
       if (s.price) v.price = price(s.price);
-      if (s.version) v.version = s.version;
-      if (s.released) v.released = date(s.released);
-      if (s.updated) v.updated = date(s.updated);
+      if (s.version) v.version = s.updated ? txt('page.version', { n: s.version, date: date(s.updated) }) : s.version;
     }
-    for (const k of ['state', 'device', 'price', 'version', 'released', 'updated', 'languages', 'account']) if (v[k]) out.push([txt('info.' + k), v[k]]);
-    return rows(out, ' d-info');
+    return `<dl class="d-info">${['state', 'device', 'price', 'version'].filter(k => v[k]).map(k => `<div><dt>${txt('info.' + k)}</dt><dd>${v[k]}</dd></div>`).join('')}</dl>`;
   };
 
-  // h: Überschriftenebene der Abschnitte
-  const sections = (a, h) => (a.store ? `<div class="d-shots" data-shots role="group" aria-label="${txt('page.shots')}">${'<i class="d-shot"></i>'.repeat(SKELETON)}</div>` : '')
-    + sec(h, txt('page.story'), `<div class="d-story">${a.story.map(p => `<p>${p}</p>`).join('')}</div>`)
-    + sec(h, txt('page.can'), rows(pairs(a.can)))
-    + (a.values ? sec(h, txt('page.values'), rows(pairs(a.values))) : '')
-    + sec(h, txt('page.info'), info(a, null), ' data-info');
+  // h: Überschriftenebene; play: mit dem Teil zum Ausprobieren
+  const sections = (a, h, play) => `<section class="d-ask"><${h}>${a.ask}</${h}><div class="d-story">${a.answer.map(p => `<p>${p}</p>`).join('')}</div></section>`
+    + (play ? `<div class="d-play" data-play="${a.scene}"></div>` : '')
+    + (a.store ? `<div class="d-shots" data-shots role="group" aria-label="${txt('page.shots')}">${'<i class="d-shot"></i>'.repeat(SKELETON)}</div>` : '')
+    + `<section class="d-without"><${h} class="d-kind">${txt('page.without')}</${h}><ul>${a.without.map(w => `<li><s>${w}</s></li>`).join('')}</ul></section>`
+    + `<section class="d-facts" data-info aria-label="${txt('page.info')}">${info(a, null)}</section>`;
 
   // puts pictures and facts from the store into a page made by sections(); without an answer the pictures go
   const fillStore = (a, box) => store(a).then(s => {

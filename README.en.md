@@ -50,7 +50,7 @@ src/js/start/texte.de.js      all texts of the home page, German
 src/js/start/texte.en.js      the same texts, English
 src/js/start/buehne.js        the stage: motion, worlds, transitions
 src/js/start/projekt.js       structure of the project pages, the same for every app
-src/js/start/linie.js         the moving line on the project pages
+src/js/start/probe.js         the part to try out on every project page
 src/js/lib/                   three.js and GSAP, self-hosted
 src/fonts/, src/img/          fonts and images
 netlify/functions/store.mjs    app facts and pictures from Google Play
@@ -67,7 +67,7 @@ docs/                         design document of the website
 4. For an app, add its address to `netlify.toml`.
 5. Run `npm test`.
 
-Every app has the same sections: What it is about, What the app does, What matters to me, At a glance. Their texts are `story`, `can`, `values` and `info`. Only `values` may be left out.
+Every project page has the same structure: a question (`ask`) with a short answer (`answer`), something to try out (`demo`), the pictures from Google Play, and what is left out on purpose (`without`). The part to try out is a function of its own per app in `probe.js`.
 
 ### Language
 

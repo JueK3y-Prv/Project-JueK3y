@@ -29,7 +29,7 @@ for (const k of new Set([...Object.keys(D), ...Object.keys(E)])) {
 
 // was der Inhalt verlangt
 const has = k => k in D || Object.keys(D).some(x => x.startsWith(k + '.'));
-for (const a of APPS) for (const f of ['kind', 'desc', 'story', 'can', 'info']) if (!has(`apps.${a.id}.${f}`)) errors.push(`Text fehlt: apps.${a.id}.${f}`);
+for (const a of APPS) for (const f of ['kind', 'desc', 'ask', 'answer', 'demo', 'without']) if (!has(`apps.${a.id}.${f}`)) errors.push(`Text fehlt: apps.${a.id}.${f}`);
 for (const k of Object.keys(D)) { const m = k.match(/^apps\.[^.]+\.info\.(\w+)$/); if (m && !(`info.${m[1]}` in D)) errors.push(`Beschriftung fehlt: info.${m[1]}`); }
 // Studio-Standard TXT-06: kein Satz über 25 Wörter
 for (const [name, F] of [['de', D], ['en', E]]) for (const [k, v] of Object.entries(F)) for (const s of [v].flat().join(' ').split(/[.!?:]\s+/)) if (s.split(/\s+/).length > 25) errors.push(`Satz mit mehr als 25 Wörtern in texte.${name}.js: ${k}`);
@@ -47,7 +47,7 @@ for (const a of APPS) if (a.status && !(`status.${a.status}` in D)) errors.push(
 const root = new URL('..', import.meta.url);
 const used = new Set();
 for (const f of ['index.html', 'en/index.html']) for (const m of readFileSync(new URL(f, root), 'utf8').matchAll(/data-t(?:-label)?="([\w.]+)"/g)) used.add(m[1]);
-for (const m of ['buehne', 'projekt'].map(f => readFileSync(new URL(`src/js/start/${f}.js`, root), 'utf8')).join('\n').matchAll(/\b(?:txt|plural)\('([\w.]+)'/g)) used.add(m[1].replace(/\.$/, ''));
+for (const m of ['buehne', 'projekt', 'probe'].map(f => readFileSync(new URL(`src/js/start/${f}.js`, root), 'utf8')).join('\n').matchAll(/\b(?:txt|plural)\('([\w.]+)'/g)) used.add(m[1].replace(/\.$/, ''));
 for (const k of used) if (!(k in D) && !Object.keys(D).some(x => x.startsWith(k + '.'))) errors.push(`verwendet, aber nicht vorhanden: ${k}`);
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

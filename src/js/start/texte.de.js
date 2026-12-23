@@ -64,11 +64,11 @@ export default {
       ask: 'Was ist diesen Monat noch drin?',
       answer: ['Meine Bank zeigt mir, was ich ausgegeben habe. Wie viel noch übrig ist, muss ich selbst ausrechnen. Darauf habe ich keine Lust, also baue ich Saldo.', 'Im Moment nutze nur ich die App, veröffentlicht ist sie noch nicht.'],
       demo: { income: 'Gehalt', rent: 'Miete', food: 'Einkaufen', save: 'Sparen', train: 'Bahnticket', out: 'Essen gehen', left: 'Noch übrig', note: 'Beispielzahlen' },
-      without: ['Passwort', 'Werbung', 'Tracking'],
-      info: { state: 'Noch nicht veröffentlicht', device: 'Läuft im Browser' } },
+      without: ['Abo', 'Werbung', 'Tracking'],
+      info: { state: 'Noch nicht veröffentlicht', device: 'Läuft im Browser', price: 'Kostenlos' } },
     '1000days': { kind: 'App · Gewohnheiten', desc: 'Aus Gewohnheiten wird dein eigenes Universum.',
       ask: 'Haken dran. Und jetzt?',
-      answer: ['Ein Haken auf einer Liste ist schnell vergessen. In 1000 Days wird aus jeder Gewohnheit ein Planet. Er glüht, solange du dranbleibst, und kühlt ab, wenn du zu lange Pause machst.'],
+      answer: ['Jeden Abend Zahnseide benutzen, so schwer kann das nicht sein. Zur Gewohnheit wurde es bei mir trotzdem nicht. Apps dafür gibt es genug, aber ein Haken auf einer Liste hat mich bei keiner motiviert.', 'Also habe ich meine eigene gebaut. In 1000 Days wird aus jeder Gewohnheit ein Planet. Er glüht, solange du dranbleibst, und kühlt ab, wenn du zu lange Pause machst.'],
       // die Stufen der App, in dieser Reihenfolge
       demo: { label: 'Tage drangeblieben', day: 'Tag {n}', stages: ['Funke', 'Flamme', 'Orbit', 'Frequenz', 'Sonne', 'Galaxie', 'Legende'] },
       without: ['Konto', 'Werbung', 'Tracking'] }

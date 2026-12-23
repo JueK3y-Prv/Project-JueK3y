@@ -64,11 +64,11 @@ export default {
       ask: 'How much is left this month?',
       answer: ['My bank shows me what I have spent. How much is left, I have to work out myself. I do not feel like doing that, so I am building Saldo.', 'For now I am the only one using it. It has not been released yet.'],
       demo: { income: 'Salary', rent: 'Rent', food: 'Groceries', save: 'Savings', train: 'Train ticket', out: 'Eating out', left: 'Left this month', note: 'Example figures' },
-      without: ['Password', 'Ads', 'Tracking'],
-      info: { state: 'Not released yet', device: 'Runs in the browser' } },
+      without: ['Subscription', 'Ads', 'Tracking'],
+      info: { state: 'Not released yet', device: 'Runs in the browser', price: 'Free' } },
     '1000days': { kind: 'App · Habits', desc: 'Habits turn into your own universe.',
       ask: 'Checked off. Now what?',
-      answer: ['A check mark on a list is quickly forgotten. In 1000 Days, every habit becomes a planet. It glows as long as you keep going, and it cools down when you pause for too long.'],
+      answer: ['Flossing every night, how hard can it be? It still never became a habit for me. There are plenty of apps for that, but a check mark on a list did not motivate me in any of them.', 'So I built my own. In 1000 Days, every habit becomes a planet. It glows as long as you keep going, and it cools down when you pause for too long.'],
       // the stages of the app, in this order
       demo: { label: 'Days you kept going', day: 'Day {n}', stages: ['Spark', 'Flame', 'Orbit', 'Frequency', 'Sun', 'Galaxy', 'Legend'] },
       without: ['Account', 'Ads', 'Tracking'] }

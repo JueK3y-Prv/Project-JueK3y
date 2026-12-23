@@ -91,6 +91,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Seite eines Projekts: gleicher Aufbau für jede App, siehe src/js/start/projekt.js. --app ist die Akzentfarbe der App. */
 .d-in{max-width:70rem;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr);padding-block:calc(16px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px))}
 .d-bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.d-bar .back{flex:none;white-space:nowrap}
+.d-bar .mono{text-align:right;text-wrap:balance}
 .back{border:1px solid var(--line);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:500;font-size:.9375rem;background:var(--bg);transition:background .2s,color .2s}
 .back:hover{background:var(--ink);color:var(--bg)}
 .d-top{margin-top:clamp(32px,6vw,72px)}

@@ -5,7 +5,6 @@ Stand 2026-11-18 · Status: Entwurf ist als Startseite live. Stil und Programm l
 Dieses Dokument hält fest, was in der Entwurfsphase entschieden wurde. Es soll reichen, um den Umbau zu planen, ohne die Unterhaltung zu kennen, in der es entstand.
 
 - **Entwurf zum Ansehen:** Der Entwurf ist zur Startseite geworden (`index.html`, `en/index.html`, `src/css/start.css`, `src/js/start/`). Die frühere Einzeldatei unter `docs/entwurf/` steht nur noch in der Git-Historie.
-- **Derselbe Entwurf online:** https://claude.ai/artifact/N2R56RgKn4spM1a5wEdNtJ (privat)
 - **Stilvorlage für Rechtstexte:** fertig, liegt aber nicht in diesem Repo. Sie gehört zum Studio-Standard und wurde JueK3y getrennt übergeben.
 
 ---
@@ -150,7 +149,7 @@ Die Seite besteht aus fertigen Dateien. Inhalte ändern heißt Datei ändern und
 1. **Saldo und TravelFlow:** Auftritte folgen jetzt den Symbolen. Saldo ist laut JueK3y „viel mehr als eine Waage“; was die App ausmacht, ist für Texte und Unterseite noch nicht besprochen.
 2. **Texte:** Alle Texte im Entwurf sind Platzhalter. Reisestopps und Geldbeträge sind erfunden. Serien-Namen und Bildtitel stammen nicht von JueK3y.
 3. **Akzentfarben:** erledigt. TravelFlow `#FF6B00` (aus dem Symbol gemessen), Saldo `#8E82F0`, 1000 Days `#F76107`. TravelFlow und 1000 Days sind beide orange, Saldo steht dazwischen.
-4. **Unterseiten:** Aufbau und Texte stehen (2026-12-23). Offen: die Geschichte hinter 1000 Days in JueK3ys eigenen Worten, Live-Demo von Saldo, Fotosessions.
+4. **Unterseiten:** Aufbau und Texte stehen (2026-12-23). Offen: Live-Demo von Saldo, Fotosessions.
 5. **Englische Texte** und der Sprachschalter: erledigt. Die englischen Texte sind Übersetzungen der Platzhalter und warten wie diese auf JueK3ys eigene Worte.
 6. **Handy neigen** bewegt den Raum: gewünscht, im Entwurf nicht möglich gewesen, braucht auf iOS eine Erlaubnis.
 7. **Formular:** erledigt als Netlify-Formular `kontakt` (Name, E-Mail, Nachricht), mit unsichtbarem Feld gegen Spam und ohne Google-Dienst. In Netlify müssen Formularerkennung und E-Mail-Benachrichtigung eingeschaltet sein.

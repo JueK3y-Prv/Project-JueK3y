@@ -96,7 +96,7 @@ Every page is a file of its own without scripts, with its look inside the file. 
 - No fixed texts in the code: everything visible on the home page lives in the two text files.
 - Load nothing from other servers. `netlify.toml` enforces this with a content security policy.
 - Legal texts only change with a new “last updated” date and a short reason in the commit.
-- Background on the design (German): `docs/superpowers/specs/2026-11-15-website-neuentwurf-design.md`
+- Background on the design (German): `docs/website-neuentwurf.md`
 
 ## Legal
 

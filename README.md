@@ -96,7 +96,7 @@ Jede Seite ist eine eigene Datei ohne Skripte, mit dem Aussehen in der Datei sel
 - Keine festen Texte im Programm: Alles Sichtbare der Startseite steht in den beiden Textdateien.
 - Nichts von fremden Servern laden. `netlify.toml` erzwingt das mit einer Inhaltsrichtlinie.
 - Rechtstexte ändern sich nur mit neuem Datum bei „Stand“ und einer kurzen Begründung im Commit.
-- Hintergründe zum Entwurf: `docs/superpowers/specs/2026-11-15-website-neuentwurf-design.md`
+- Hintergründe zum Entwurf: `docs/website-neuentwurf.md`
 
 ## Rechtliches
 

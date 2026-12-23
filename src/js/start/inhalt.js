@@ -10,7 +10,7 @@
    accent = Akzentfarbe aus dem App-Symbol; der Akzentpunkt nimmt sie an der Station an
    icon   = App-Symbol als Datei, steht auf der Unterseite
    status = Stand der App:                'beta' | 'live'; ohne Angabe steht nichts dazu
-   store  = Adresse im Play Store, wird zum Knopf auf der Unterseite
+   store  = Adresse im Play Store, wird zum Knopf auf der Unterseite. Bilder, Preis, Version und Daten holt sich die Seite dann selbst von dort.
    layout = wie eine Serie gehängt wird:  'wave' | 'tunnel' | 'stack'
    legal  = welche Rechtstexte es gibt:   'privacy', 'terms'
    shots  = [Dateiname ohne .jpg, Breite / Höhe]                                            */

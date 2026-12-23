@@ -4,6 +4,8 @@
 import { APPS as APP_LIST, SERIEN, MAIL, LINKS } from './inhalt.js';
 import de from './texte.de.js';
 import en from './texte.en.js';
+import { projekt } from './projekt.js';
+import { linie } from './linie.js';
 
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'de';   // the address decides the language, see src/js/einstellungen.js
 const TX = LANG === 'en' ? en : de;
@@ -24,6 +26,7 @@ const REGION = navigator.language || LANG;                            // words f
   const BASE = LANG === 'en' ? '/en/' : '/';
   const appAt = () => { const m = location.pathname.match(/^(?:\/en)?\/([^/]+)\/?$/); return m ? APPS.findIndex(a => a.id === m[1]) : -1; };
   const SERIES = SERIEN.map(s => ({ layout: s.layout, name: TX.serien[s.id].name, shots: s.shots.map(x => [TX.serien[s.id].shots[x[0]], x[0], x[1]]) }));
+  const PAGE = projekt({ txt, lang: LANG });                           // the structure every app page shares
   const NSHOTS = SERIES.reduce((n, s) => n + s.shots.length, 0);
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -47,7 +50,7 @@ const REGION = navigator.language || LANG;                            // words f
   $('#quick').innerHTML = QUICK.join(' · ');
   // the plain document is generated from the same lists: it is what readers, reduced motion and browsers without WebGL get
   const other = $('#lang');
-  $('#plain').innerHTML = `<h1>JueK3y<i class="pt">.</i> ${txt('plain.title')}</h1><section><h2>${txt('nav.code')}</h2><ul>${APPS.map(a => `<li id="${a.id}"><b>${a.name}</b>${a.desc}${a.status ? ' · ' + txt('status.' + a.status) : ''}${a.store ? ` · <a href="${a.store}" target="_blank" rel="noopener">${a.storeLabel}</a>` : ''}</li>`).join('')}</ul></section>` +
+  $('#plain').innerHTML = `<h1>JueK3y<i class="pt">.</i> ${txt('plain.title')}</h1><section><h2>${txt('nav.code')}</h2>${APPS.map(a => `<article id="${a.id}"><h3>${a.name}</h3><p>${a.desc}</p>${a.store ? `<p><a href="${a.store}" target="_blank" rel="noopener">${a.storeLabel}</a></p>` : ''}${PAGE.sections(a, 'h4')}<p class="legal-plain">${a.legal.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('')}</p></article>`).join('')}</section>` +
     SERIES.map(s => `<section><h2>${s.name}</h2><div class="shots">${s.shots.map(x => `<img src="/src/img/start/${x[1]}.jpg" alt="${x[0]}" loading="lazy">`).join('')}</div></section>`).join('') +
     `<section id="kontakt"><h2>${txt('nav.contact')}</h2><div id="plain-form"></div><p class="mail">${MAIL}</p><p class="legal-plain">${QUICK.join('')}</p></section>` +
     `<footer>${SITE_LEGAL.join('')}<a href="${other.getAttribute('href')}" hreflang="${other.hreflang}" lang="${other.lang}" data-lang="${other.dataset.lang}">${other.getAttribute('aria-label')}</a></footer>`;
@@ -68,7 +71,7 @@ const REGION = navigator.language || LANG;                            // words f
     } catch (err) { failed.hidden = false; }
     send.disabled = false; form.classList.remove('busy'); });
   // without the stage the form sits in the plain document, under "Kontakt"
-  const plainForm = () => { $('#plain-form').append(form); const i = appAt(); if (i >= 0) { const el = document.getElementById(APPS[i].id); if (el) el.scrollIntoView(); } };
+  const plainForm = () => { $('#plain-form').append(form); APPS.forEach(a => PAGE.fillStore(a, document.getElementById(a.id))); const i = appAt(); if (i >= 0) { const el = document.getElementById(APPS[i].id); if (el) el.scrollIntoView(); } };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof THREE === 'undefined' || typeof gsap === 'undefined') return plainForm();
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return plainForm(); }
@@ -77,18 +80,23 @@ const REGION = navigator.language || LANG;                            // words f
   // the page of an app: built from the same lists as everything else
   const detail = $('#detail'), din = $('#d-in'), openBtn = $('#open'), openL = $('#open-l'), langA = $('#lang'), canon = $('link[rel=canonical]'), descM = $('meta[name=description]');
   const HOME = { title: document.title, lang: langA.getAttribute('href'), canon: canon ? canon.href : '', desc: descM ? descM.content : '' };
-  const fill = a => { din.innerHTML = `<div class="d-bar"><button class="back" id="back">← ${txt('detail.back')}</button><span class="mono">${a.line}</span></div>`
-    + `<header class="d-head">${a.icon ? `<img src="${a.icon}" alt="" width="112" height="112">` : ''}<h2>${a.name}</h2></header><p class="d-lead">${a.desc}</p>`
-    + `<ul class="d-facts">${a.facts.map(f => `<li>${f}</li>`).join('')}</ul>`
-    + (a.store ? `<div class="d-act"><a class="pillbtn" href="${a.store}" target="_blank" rel="noopener">${a.storeLabel} <span aria-hidden="true">↗</span></a></div>` : '')
-    + `<p class="d-legal mono">${a.legal.concat([[txt('legal.imprint.label'), txt('legal.imprint.path')]]).map(l => `<a href="${l[1]}">${l[0]}</a>`).join(' · ')}</p>`; };
+  let pageLine = null;                                                      // the line of the open page, see linie.js
+  const fill = a => { const next = APPS[(APPS.indexOf(a) + 1) % APPS.length];
+    din.style.setProperty('--app', a.accent);
+    din.innerHTML = `<div class="d-bar"><button class="back" id="back">← ${txt('detail.back')}</button><span class="mono">${a.line}</span></div>`
+    + `<header class="d-top"><div class="d-head">${a.icon ? `<img src="${a.icon}" alt="" width="112" height="112">` : ''}<h2>${a.name}</h2></div>`
+    + `<div class="d-intro"><p class="d-lead">${a.desc}</p>${a.store ? `<a class="pillbtn" href="${a.store}" target="_blank" rel="noopener">${a.storeLabel} <span aria-hidden="true">↗</span></a>` : ''}</div><div class="d-line"></div></header>`
+    + PAGE.sections(a, 'h3')
+    + (next !== a ? `<a class="d-next" id="next" href="${BASE + next.id}"><span class="d-kind">${txt('page.next')}</span><b>${next.name} <span aria-hidden="true">→</span></b></a>` : '')
+    + `<p class="d-legal mono">${a.legal.concat([[txt('legal.imprint.label'), txt('legal.imprint.path')]]).map(l => `<a href="${l[1]}">${l[0]}</a>`).join(' · ')}</p>`;
+    pageLine = linie(din.querySelector('.d-line'), a.scene); PAGE.fillStore(a, din); };
   // title, language switch, canonical address and description follow the open page
   const markPage = i => { const a = APPS[i]; document.title = a ? `${a.name} · JueK3y` : HOME.title; langA.setAttribute('href', a ? HOME.lang + a.id : HOME.lang);
     if (canon) canon.href = a ? location.origin + BASE + a.id : HOME.canon; if (descM) descM.content = a ? a.desc : HOME.desc; };
   const showDetail = i => { fill(APPS[i]); markPage(i); detail.classList.add('on'); detail.scrollTop = 0; detail.setAttribute('aria-hidden', 'false'); root.style.overflow = 'hidden'; };
   // straight to an app's address: its page is there at once, the stage gets ready behind it
   const early = appAt();
-  if (early >= 0) { showDetail(early); detail.style.clipPath = 'none'; }
+  if (early >= 0) { showDetail(early); detail.style.clipPath = 'none'; pageLine.play(250); }
 
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -386,11 +394,12 @@ const REGION = navigator.language || LANG;                            // words f
       const ns = wide ? Math.min(W * .085, H * .16) : Math.min(W * .15, 68), x0 = -W / 2 + Math.max(W * .08, 28), ds = Math.max(17, Math.min(21, W * .015));
       const he = Math.min(W * .125, H * .2), ye = H * .2, we = place(T.end, 0, ye, he, 'c');
       CST.forEach((st, i) => { st.l = st.app ? SCENE[st.sh].layout() : i === 0 ? { c: [0, -hc * .3], s: [wc / 2 + hc * .42, 1] } : { c: [0, ye - he * .68], s: [we / 2, 1] }; if (st.app && SCENE[st.sh].build) SCENE[st.sh].build(st); });
+      const fit = (m, x, y) => { const w = place(m, x, y, 15, 'c'); if (w > W - 32) place(m, x, y, Math.max(12, 15 * (W - 32) / w), 'c'); };   // a long line stays inside a narrow phone
       T.app.forEach((o, i) => { o.size = ns; const l = CST[i + 1].l;
         if (o.run) { const lx = l.c[0] - l.s[0], ly = l.c[1] - l.s[1];   // a name on the line leaves the small text under the scene
-          if (wide) { place(o.kind, lx, ly - 40, 13, 'l'); place(o.desc, lx, ly - 76, ds, 'l'); } else { place(o.kind, 0, ly - 30, 12, 'c'); place(o.desc, 0, ly - 58, 15, 'c'); } }
+          if (wide) { place(o.kind, lx, ly - 40, 13, 'l'); place(o.desc, lx, ly - 76, ds, 'l'); } else { place(o.kind, 0, ly - 30, 12, 'c'); fit(o.desc, 0, ly - 58); } }
         else if (wide) { const y0 = H * .1; place(o.kind, x0, y0 + ns * .82, 13, 'l'); place(o.name, x0, y0, ns, 'l'); place(o.desc, x0, y0 - ns * .85, ds, 'l'); }
-        else { const y0 = -H * .12; place(o.kind, 0, y0 + ns * .9, 12, 'c'); place(o.name, 0, y0, ns, 'c'); place(o.desc, 0, y0 - ns * .9, 15, 'c'); } });
+        else { const y0 = -H * .12; place(o.kind, 0, y0 + ns * .9, 12, 'c'); place(o.name, 0, y0, ns, 'c'); fit(o.desc, 0, y0 - ns * .9); } });
       CST.forEach((st, i) => { const l = st.l, top = st.sh === 'route' ? l.c[1] + l.s[1] + thick : st.sh === 'orbit' ? l.c[1] + l.s[1] * .9 : st.sh === 'balance' ? l.c[1] + 28 * l.u + thick * 2 : l.c[1]; let bt = -1e9, bb = 1e9;
         if (st.app) gC[i].children.forEach(m => { bt = Math.max(bt, m.position.y + m.scale.y * .4); bb = Math.min(bb, m.position.y - m.scale.y * .4); });
         st.level = Math.max(top, bt) + 14; st.low = bb - 16; });
@@ -605,23 +614,28 @@ const REGION = navigator.language || LANG;                            // words f
     let shown = -1, dOpen = false, dIdx = -1, pushed = false, closing = false;
     const station = i => { const p = (i + 1) * STEP * .44 / ULAST, o = root.style.overflow; root.style.overflow = ''; scrollTo(0, (root.scrollHeight - innerHeight) * p); root.style.overflow = o; pT = pS = p; vel = 0; skip = true; };
     const reach = () => { const dx = dotPos.x * W, dy = (1 - dotPos.y) * H; return [dx, dy, Math.hypot(Math.max(dx, W - dx), Math.max(dy, H - dy)) + 40]; };
-    const openDetail = (i, how) => { if (i < 0 || dOpen) return; dOpen = true; dIdx = i; showDetail(i);
-      if (how === 'click') { history.pushState({ app: APPS[i].id }, '', BASE + APPS[i].id); pushed = true; }
+    const openDetail = (i, how) => { if (i < 0 || dOpen) return; dOpen = true; dIdx = i; if (how !== 'direct') { showDetail(i); pageLine.play(520); }
+      if (how === 'click') { history.scrollRestoration = 'manual'; history.pushState({ app: APPS[i].id }, '', BASE + APPS[i].id); pushed = true; }
       if (how === 'direct') gsap.set(detail, { clipPath: 'none' });
       else { const [dx, dy, R] = reach(); gsap.fromTo(detail, { clipPath: `circle(0px at ${dx}px ${dy}px)` }, { clipPath: `circle(${R}px at ${dx}px ${dy}px)`, duration: .95, ease: 'expo.inOut' });
         gsap.fromTo(din.children, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', stagger: .07, delay: .32 }); }
       setTimeout(() => { const b = $('#back'); if (b) b.focus({ preventScroll: true }); }, 80); };
+    // on to the next app: the page changes in place and takes over the address, so "back" still leads to the start page, now to the station of this app
+    const nextDetail = i => { history.replaceState({ app: APPS[i].id }, '', BASE + APPS[i].id); dIdx = i;
+      gsap.to(din.children, { opacity: 0, y: -16, duration: .22, ease: 'power2.in', onComplete: () => { if (!dOpen || closing || dIdx !== i) return; showDetail(i); station(i); pageLine.play(150);
+        gsap.fromTo(din.children, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06 }); $('#back').focus({ preventScroll: true }); } }); };
     const closeDetail = how => { if (!dOpen || closing) return;
       if (how !== 'pop' && pushed) return history.back();                  // opened from this page: walk back, popstate closes it
       if (how !== 'pop') history.replaceState(null, '', BASE);              // came straight to the address: the start page takes its place
-      closing = true; pushed = false; markPage(-1); const [dx, dy, R] = reach();
+      closing = true; pushed = false; markPage(-1); station(dIdx); const [dx, dy, R] = reach();
       gsap.fromTo(detail, { clipPath: `circle(${R}px at ${dx}px ${dy}px)` }, { clipPath: `circle(0px at ${dx}px ${dy}px)`, duration: .7, ease: 'expo.inOut', onComplete: () => {
-        detail.classList.remove('on'); detail.setAttribute('aria-hidden', 'true'); root.style.overflow = ''; dOpen = false; closing = false; dIdx = -1; openBtn.focus({ preventScroll: true }); } }); };
+        detail.classList.remove('on'); detail.setAttribute('aria-hidden', 'true'); root.style.overflow = ''; dOpen = false; closing = false; dIdx = -1; history.scrollRestoration = 'auto'; openBtn.focus({ preventScroll: true }); } }); };
     addEventListener('popstate', () => { const i = appAt();
       if (i >= 0 && !dOpen) { station(i); pushed = true; requestAnimationFrame(() => requestAnimationFrame(() => openDetail(i, 'pop'))); }   // forward again: back to the station, then open
       else if (i < 0 && dOpen) closeDetail('pop');
-      else if (i >= 0 && i !== dIdx) { dIdx = i; showDetail(i); } });
-    openBtn.addEventListener('click', () => openDetail(shown, 'click')); detail.addEventListener('click', e => { if (e.target.closest('#back')) closeDetail('ui'); }); addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail('ui'); });
+      else if (i >= 0 && i !== dIdx) { dIdx = i; showDetail(i); station(i); } });
+    openBtn.addEventListener('click', () => openDetail(shown, 'click')); detail.addEventListener('click', e => { if (e.target.closest('#back')) closeDetail('ui');
+      if (e.target.closest('#next') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) { e.preventDefault(); nextDetail((dIdx + 1) % APPS.length); } }); addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail('ui'); });
     const holdStart = (x, y) => { UC.uHPos.value.set(x / W, 1 - y / H); if (hold.tw) hold.tw.kill(); hold.tw = gsap.to(hold, { v: 1, duration: 1.1 * (1 - hold.v) + .05, delay: .16, ease: 'power2.in', onComplete: () => { if (!looked) { looked = true; ringL.textContent = ''; } } }); };
     const holdEnd = () => { clearTimeout(hold.timer); hold.touch = false; if (hold.v <= 0 && !hold.tw) return; if (hold.tw) hold.tw.kill(); hold.tw = gsap.to(hold, { v: 0, duration: .5, ease: 'power3.out', onComplete: () => { hold.tw = null; } }); };
     canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; e.preventDefault(); const w = onTitle(e.clientX, e.clientY); if (w) return goWorld(w, e.clientX, e.clientY); poke(e.clientX, e.clientY); holdStart(e.clientX, e.clientY); });
@@ -679,7 +693,7 @@ const REGION = navigator.language || LANG;                            // words f
       prog.style.transform = `scaleX(${pT})`; hint.style.opacity = pS < .02 ? 1 : 0;
       const atEnd = pS > .975, inP = mixNow > .5; form.classList.toggle('on', atEnd); legal.classList.toggle('on', atEnd);
       let near = -1; if (mixNow < .5 && !dOpen) CST.forEach((st, i) => { if (st.app && Math.abs(uc - st.p) < STEP * .2) near = i - 1; });
-      if (near !== shown) { shown = near; if (near >= 0) openL.textContent = txt('detail.open', { name: APPS[near].name }); openBtn.classList.toggle('on', near >= 0); }
+      if (near !== shown) { shown = near; if (near >= 0) { openL.textContent = txt('detail.open', { name: APPS[near].name }); PAGE.store(APPS[near]); } openBtn.classList.toggle('on', near >= 0); }
       nav.forEach(n => n.setAttribute('aria-current', String(n.dataset.go === (atEnd ? 'e' : inP ? 'p' : 'c'))));
       ring.style.transform = `translate(${ptr.sx}px,${ptr.sy}px) scale(${1 + hold.v * .35})`; ringFg.style.strokeDashoffset = 1 - hold.v;
       ringL.textContent = hover >= 0 ? photos[hover].name : '';

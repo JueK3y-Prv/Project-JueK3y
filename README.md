@@ -25,7 +25,7 @@ Es gibt nichts zu installieren. Zum Ansehen reicht ein kleiner Webserver im Wurz
 npx serve
 ```
 
-Für die beiden Netlify-Funktionen (Ortssuche und Flugdaten der App TravelFlow) braucht es `netlify dev` und die Schlüssel als Umgebungsvariablen.
+Bilder, Preis und Version auf den Projektseiten kommen über eine Netlify-Funktion aus dem Play Store. Lokal gibt es sie nur mit `netlify dev`, sonst fehlen diese Teile einfach. Schlüssel braucht es keine.
 
 ## Befehle
 
@@ -49,9 +49,11 @@ src/js/start/inhalt.js        welche Apps und Fotoserien es gibt
 src/js/start/texte.de.js      alle Texte der Startseite, deutsch
 src/js/start/texte.en.js      dieselben Texte, englisch
 src/js/start/buehne.js        die Bühne: Bewegung, Welten, Übergänge
+src/js/start/projekt.js       Aufbau der Projektseiten, für alle Apps gleich
+src/js/start/linie.js         die bewegliche Linie auf den Projektseiten
 src/js/lib/                   three.js und GSAP, selbst ausgeliefert
 src/fonts/, src/img/          Schriften und Bilder
-netlify/functions/            Ortssuche und Flugdaten für TravelFlow
+netlify/functions/store.mjs    Angaben und Bilder der Apps aus dem Play Store
 netlify.toml                  Kopfzeilen und Weiterleitungen
 tools/texte-pruefen.mjs       Prüfung der Texte
 docs/                         Entwurfsdokument der Website
@@ -62,7 +64,10 @@ docs/                         Entwurfsdokument der Website
 1. Eintrag in `src/js/start/inhalt.js`.
 2. Texte unter derselben `id` in `texte.de.js` und `texte.en.js`.
 3. Bei einer Serie die Bilder nach `src/img/start/` legen.
-4. `npm test` ausführen.
+4. Bei einer App die Adresse in `netlify.toml` eintragen.
+5. `npm test` ausführen.
+
+Jede App hat dieselben Abschnitte: Worum es geht, Was die App kann, Was mir wichtig ist, Auf einen Blick. Texte dafür: `story`, `can`, `values` und `info`. Nur `values` darf fehlen.
 
 ### Sprache
 

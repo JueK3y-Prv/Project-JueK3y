@@ -25,7 +25,7 @@ There is nothing to install. To look at the site, start a small web server in th
 npx serve
 ```
 
-The two Netlify functions (place search and flight data for the TravelFlow app) need `netlify dev` and their keys as environment variables.
+Pictures, price and version on the project pages come from Google Play through a Netlify function. Locally they only appear with `netlify dev`; without it these parts are left out. No keys are needed.
 
 ## Commands
 
@@ -49,9 +49,11 @@ src/js/start/inhalt.js        which apps and photo series exist
 src/js/start/texte.de.js      all texts of the home page, German
 src/js/start/texte.en.js      the same texts, English
 src/js/start/buehne.js        the stage: motion, worlds, transitions
+src/js/start/projekt.js       structure of the project pages, the same for every app
+src/js/start/linie.js         the moving line on the project pages
 src/js/lib/                   three.js and GSAP, self-hosted
 src/fonts/, src/img/          fonts and images
-netlify/functions/            place search and flight data for TravelFlow
+netlify/functions/store.mjs    app facts and pictures from Google Play
 netlify.toml                  headers and redirects
 tools/texte-pruefen.mjs       text check
 docs/                         design document of the website
@@ -62,7 +64,10 @@ docs/                         design document of the website
 1. Add an entry to `src/js/start/inhalt.js`.
 2. Add the texts under the same `id` to `texte.de.js` and `texte.en.js`.
 3. For a series, put the images into `src/img/start/`.
-4. Run `npm test`.
+4. For an app, add its address to `netlify.toml`.
+5. Run `npm test`.
+
+Every app has the same sections: What it is about, What the app does, What matters to me, At a glance. Their texts are `story`, `can`, `values` and `info`. Only `values` may be left out.
 
 ### Language
 

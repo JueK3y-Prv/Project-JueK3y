@@ -88,8 +88,11 @@ Es gibt genau zwei Weltwechsel: hinein in die Fotografie, am Schluss zurück.
   - Öffnen setzt die Adresse, der Zurück-Knopf des Browsers und „Zurück“ auf der Seite schließen sie mit derselben Bewegung, Vor öffnet sie wieder.
   - Netlify liefert für `/1000days` die Startseite aus (`netlify.toml`). Sie öffnet die Unterseite sofort und stellt die Station dahinter bereit; „Zurück“ schließt dann zur Station.
   - Titel, Sprachschalter, kanonische Adresse und Beschreibung folgen der offenen Unterseite. Suchmaschinen sehen im HTML trotzdem die Startseite; das ist der bewusste Preis gegenüber einer eigenen Datei je App (Variante B).
-  - Die Unterseite zeigt das App-Symbol (`src/img/apps/`), Stand und, wenn vorhanden, einen Knopf zum Play Store.
-- **Stand einer App** steht hinter ihrer Art: „App · Reisen · Beta“, „App · Gewohnheiten · Erhältlich“. Er hängt nicht an der Gestaltung der Station.
+  - **Einheitlicher Aufbau** (Entscheidung 2026-12-23): Kopf mit Symbol, Satz und Store-Knopf · Bilder · Worum es geht · Was die App kann · Was mir wichtig ist · Auf einen Blick · Nächste App. Was es für eine App nicht gibt, fällt weg. Eigen bleiben Akzentfarbe, Bilder und die Form der Linie (Route schwingt, Waage neigt sich, Umlaufbahn ist ein Bogen).
+  - **Bilder, Preis, Gerät, Version und Daten kommen aus dem Play Store** und stehen nirgends fest (`netlify/functions/store.mjs`). Die Bilder sind ganz zu sehen, nicht zugeschnitten: Ihre Überschrift ist im Bild, deshalb gibt es keine Unterschrift, die veralten könnte. Antwortet der Store nicht, fehlen diese Teile; Altes wird nie als aktuell gezeigt. Verworfen: Bilder im Repo (veralten), direkt von Google laden (Besucher würden Daten an Google senden).
+  - „Nächste App“ ersetzt die Adresse, statt eine neue anzuhängen: „Zurück“ führt immer zur Startseite, zur Station der zuletzt gezeigten App.
+  - Über Saldo steht dort nur, was schon öffentlich ist, solange die App nicht veröffentlicht ist. Keine Bilder, keine Technik des Betriebs, keine geplanten Funktionen.
+- **Stand einer App** steht hinter ihrer Art: „App · Reisen · Erhältlich“. Er hängt nicht an der Gestaltung der Station.
 - **Name auf der Linie oder im Text.** Hängt an der Form der Szene, nicht am Stand: Hat die Linie ein freies Stück (Route), fährt der Name darauf mit. Füllt das Symbol die Linie (Waage, Umlaufbahn), steht der Name groß im Text daneben.
 - **Kontakt.** Formular (Name, E-Mail, Nachricht) plus sichtbare Adresse `hello@juek3y.com`. Die Linie zeichnet sich unter das aktive Feld. Fehler stehen am Feld.
 
@@ -143,10 +146,10 @@ Die Seite besteht aus fertigen Dateien. Inhalte ändern heißt Datei ändern und
 
 ## 6 · Offen
 
-1. **Saldo und TravelFlow:** Auftritte folgen jetzt den Symbolen. Saldo ist laut JueK3y „viel mehr als eine Waage“; was die App ausmacht, ist für Texte und Unterseite noch nicht besprochen. Der Play-Store-Link von TravelFlow (`com.juek3y.travelflow`) ist angenommen, nicht geprüft.
+1. **Saldo und TravelFlow:** Auftritte folgen jetzt den Symbolen. Saldo ist laut JueK3y „viel mehr als eine Waage“; was die App ausmacht, ist für Texte und Unterseite noch nicht besprochen.
 2. **Texte:** Alle Texte im Entwurf sind Platzhalter. Reisestopps und Geldbeträge sind erfunden. Serien-Namen und Bildtitel stammen nicht von JueK3y.
 3. **Akzentfarben:** erledigt. TravelFlow `#FF6B00` (aus dem Symbol gemessen), Saldo `#8E82F0`, 1000 Days `#F76107`. TravelFlow und 1000 Days sind beide orange, Saldo steht dazwischen.
-4. **Inhalt der Unterseiten** (Live-Demo von Saldo, Details zu TravelFlow, Fotosessions) und ihre Übergänge im Detail.
+4. **Unterseiten:** Aufbau und Texte stehen (2026-12-23). Offen: die Geschichte hinter 1000 Days in JueK3ys eigenen Worten, Live-Demo von Saldo, Fotosessions.
 5. **Englische Texte** und der Sprachschalter: erledigt. Die englischen Texte sind Übersetzungen der Platzhalter und warten wie diese auf JueK3ys eigene Worte.
 6. **Handy neigen** bewegt den Raum: gewünscht, im Entwurf nicht möglich gewesen, braucht auf iOS eine Erlaubnis.
 7. **Formular:** erledigt als Netlify-Formular `kontakt` (Name, E-Mail, Nachricht), mit unsichtbarem Feld gegen Spam und ohne Google-Dienst. In Netlify müssen Formularerkennung und E-Mail-Benachrichtigung eingeschaltet sein.

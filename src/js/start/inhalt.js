@@ -26,7 +26,7 @@ export const LINKS = [
 
 export const APPS = [
   { id: 'travelflow', name: 'TravelFlow', scene: 'route', accent: '#FF6B00', icon: '/src/img/apps/travelflow.svg', legal: ['privacy', 'terms'],
-    status: 'beta', store: 'https://play.google.com/store/apps/details?id=com.juek3y.travelflow' },
+    status: 'live', store: 'https://play.google.com/store/apps/details?id=com.juek3y.travelflow' },
   { id: 'saldo', name: 'Saldo', scene: 'balance', accent: '#8E82F0', icon: '/src/img/apps/saldo.svg', legal: ['privacy', 'terms'] },
   { id: '1000days', name: '1000 Days', scene: 'orbit', accent: '#F76107', icon: '/src/img/apps/1000days.svg', legal: ['privacy'],
     status: 'live', store: 'https://play.google.com/store/apps/details?id=com.juek3y.days1000' }

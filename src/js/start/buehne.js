@@ -380,7 +380,7 @@ const REGION = navigator.language || LANG;                            // words f
       wide = W >= 760;
       camC.left = -W / 2; camC.right = W / 2; camC.top = H / 2; camC.bottom = -H / 2; camC.updateProjectionMatrix();
       grid.scale.set(W, H, 1); grid.material.uniforms.uRes.value.set(W, H);
-      const hc = Math.min(W * .2, H * .3), wc = T.code.w * hc / T.code.px; T.code.size = hc; T.brand.size = Math.min(hc, (wc + hc * .6) * T.brand.px / T.brand.w); EV.uThick.value = Math.max(4, Math.min(W, H) * .011);
+      const hc = Math.min(W * .2, H * .2), wc = T.code.w * hc / T.code.px; T.code.size = hc; T.brand.size = Math.min(hc, (wc + hc * .6) * T.brand.px / T.brand.w); EV.uThick.value = Math.max(4, Math.min(W, H) * .011);
       place(T.apps, 0, hc * .78, wide ? 13 : 12, 'c'); T.caret.scale.set(hc * .3, hc * .62, 1);
       thick = Math.max(4, Math.min(W, H) * .011);
       const ns = wide ? Math.min(W * .085, H * .16) : Math.min(W * .15, 68), x0 = -W / 2 + Math.max(W * .08, 28), ds = Math.max(17, Math.min(21, W * .015));
